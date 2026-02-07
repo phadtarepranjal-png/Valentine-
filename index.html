@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Valentine</title>
+    <style>
+        body {
+            background-color: #fce4ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Comic Sans MS', cursive;
+            overflow: hidden;
+        }
+        .container { text-align: center; }
+        img { width: 250px; border-radius: 20px; margin-bottom: 20px; }
+        h1 { color: #d81b60; }
+        .buttons { position: relative; height: 100px; }
+        button {
+            padding: 15px 30px;
+            font-size: 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        #yesButton { background-color: #ff4081; color: white; position: relative; z-index: 10; }
+        #noButton { background-color: #bdbdbd; color: white; position: absolute; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <img id="display-image" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHIycGg3ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4/l41lTfG/giphy.gif" alt="Cute Cat">
+    <h1>Will you be my Valentine?</h1>
+    <div class="buttons">
+        <button id="yesButton" onclick="celebrate()">Yes</button>
+        <button id="noButton" onmouseover="moveButton()">No</button>
+    </div>
+</div>
+
+<script>
+    function moveButton() {
+        const btn = document.getElementById('noButton');
+        const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+        btn.style.left = `${x}px`;
+        btn.style.top = `${y}px`;
+
+        const yesBtn = document.getElementById('yesButton');
+        const currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+        yesBtn.style.fontSize = `${currentSize * 1.2}px`;
+        yesBtn.style.padding = `${currentSize * 0.8}px ${currentSize * 1.5}px`;
+    }
+
+    function celebrate() {
+        document.body.innerHTML = `
+            <div class="container">
+                <h1>YAY! ❤️ See you then!</h1>
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHIycGg3ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4/3o7TKoWXm3okO1kgHC/giphy.gif">
+            </div>
+        `;
+    }
+</script>
+</body>
+</html>
